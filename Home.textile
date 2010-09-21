@@ -16,9 +16,13 @@ h1. Setting up (simple way)
 # Create empty folder and init Git repo in it. This is your Git repo and Vault working folder.
 # Place .gitignore into your working folder. The one from vault2git may be a good starting point.
 # Create initial commit, e.g. git commit --allow-empty --message="inital commit"
-# Create branches from initial commit (**** WHAT DOES THIS MEAN EXACTLY??? ****)
-# Change .config file to match your setup.
+# Create branches from initial commit, e.g. git branch br1
+# Change .config file to match your setup (vault login account, branch mappings etc). Note: Git branches specified in mappings should already exist (vault2git does not create branches itself) -- see prev step
 # run vault2git.exe.
+
+h1. Command line
+
+Run vault2git --help for additional command line parameters
 
 h1. How it works
 
@@ -40,6 +44,6 @@ h1. Additional actions
 # Every 200 git commits, Git garbage collection is executed.
 # After processing is complete, finalization executes git update-server-info, which updates data in Git repo for dumb server (e.g. read-only http sharing with iis)
 
-Last Updated: 2010-05-13
+Last Updated: 2010-09-21
 Author: Andrey Nikiforov
-Location: github.com/nikiforov/vault2git
+Location: github.com/AndreyNikiforov/vault2git
