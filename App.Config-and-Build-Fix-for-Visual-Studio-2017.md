@@ -15,6 +15,11 @@ I found this by trial and error. To build the binary `App.Config` is used. Once 
       </appSettings>
     </configuration>
 
+If I had multiple versions as multiple projects I would modify key `Convertor.Paths` to import them all into separate branches,
+
+    <add key="Convertor.Paths" value="$/Projects/myCoolAppProject~master;$/Projects/myCoolAppProject-Beta~beta;;$/Projects/myCoolAppProject-Alpha~alpha"/>
+
+
 # Build Fix for Visual Studio 2017
 VS 2017 gave me following,
 
