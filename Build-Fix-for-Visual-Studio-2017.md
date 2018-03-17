@@ -1,4 +1,5 @@
 VS 2017 gave me following,
+
     The type or namespace name 'VaultClientIntegrationLib' could not be found (are you missing a using directive or an assembly reference?)	Vault2GitLib Active
     
 one of those general missing directive errors,
