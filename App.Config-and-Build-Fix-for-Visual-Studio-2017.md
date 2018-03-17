@@ -37,7 +37,13 @@ To make it work with VS 2017 I had to remove following references for project `V
  - VaultClientUILib.dll
  - VaultLib.dll
 
-Then, I had to add those references again.
+I had to add those references again. Here's summary of list of modified dll files,
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/DragnetLib.dll
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/VCDiff.dll
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/VaultClientIntegrationLib.dll
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/VaultClientNetLib.dll
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/VaultClientOperationsLib.dll
+ - Vault2GitLib/libs/VaultClientAPI_4_0_6_15954/VaultLib.dll
 
 Afterwards, I cleaned the solutions and rebuilt again.
 
