@@ -54,6 +54,8 @@ To accomplish I change the method `buildCommitMessage` in `Processor.cs`. Here i
          }
 ```
 
+Additionally, as you can see in code above I removed additional new lines.
+
 # Build Fix for Visual Studio 2017
 VS 2017 gave me following,
 
