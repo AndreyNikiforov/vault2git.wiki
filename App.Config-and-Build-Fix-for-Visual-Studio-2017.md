@@ -331,3 +331,7 @@ Finally, after fixing the build I was able produce the binary.
             2000 .reloc
             2000 .rsrc
             4000 .text
+
+
+## References
+1. https://www.roelvanlisdonk.nl/2015/12/17/convert-sourcegear-vault-standard-v3-1-9-to-git-including-all-history/
