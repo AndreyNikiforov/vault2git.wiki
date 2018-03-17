@@ -1,3 +1,21 @@
+# App.Config
+I found this by trial and error. To build the binary `App.Config` is used. Once the executable is built the file is not used or not looked up by the executable. Therefore, you have to make sure to apply correct settings in `App.Config` before building `vault2git`. Here's an example of working `App.Config` configuration file,
+
+    <?xml version="1.0" encoding="utf-8" ?>
+    <configuration>
+      <appSettings>
+        <add key="Vault.Server" value="97.107.13.73"/>
+        <add key="Vault.User" value="atiqv"/>
+        <add key="Vault.Password" value="vault-password"/>
+        <add key="Vault.Repo" value="myCoolApp"/>
+        <add key="Git.DomainName" value="fftsys.com"/>
+        <add key="Convertor.WorkingFolder" value="D:\git_ws\myCoolApp"/>
+        <add key="Convertor.GitCmd" value="C:\Program Files\Git\bin\git.exe"/>
+        <add key="Convertor.Paths" value="$/Projects/myCoolAppProject~master"/>
+      </appSettings>
+    </configuration>
+
+# Build Fix for Visual Studio 2017
 VS 2017 gave me following,
 
     The type or namespace name 'VaultClientIntegrationLib' could not be found (are you missing a using directive or an assembly reference?)	Vault2GitLib Active
