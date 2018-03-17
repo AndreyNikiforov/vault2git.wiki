@@ -20,6 +20,40 @@ If I had multiple versions as multiple projects I would modify key `Convertor.Pa
     <add key="Convertor.Paths" value="$/Projects/myCoolAppProject~master;$/Projects/myCoolAppProject-Beta~beta;;$/Projects/myCoolAppProject-Alpha~alpha"/>
 
 
+# Tips and Tricks
+To remove verbose information from commit log,
+
+    fixed the bug that was hidden in my closet
+    [git-vault-id] MyCoolApp$/Projects/MyCoolAppRelease@142/31889
+
+As you can see second line is too verbose, which can seem redundant in same branch. For example above, I would rather provided a commit log as,
+
+    fixed the bug that was hidden in my closet @142/31889
+
+To accomplish I change the method `buildCommitMessage` in `Processor.cs`. Here is the change,
+
+```diff
+--- a/Vault2GitLib/Processor.cs
++++ b/Vault2GitLib/Processor.cs
+@@ -502,10 +502,13 @@ namespace Vault2Git.Lib
+         private string buildCommitMessage(string repoPath, long version, VaultVersionInfo info)
+         {
+             //parse path repo$RepoPath@version/trx
+-            var r = new StringBuilder(info.Comment);
+-            r.AppendLine();
+-            r.AppendFormat("{4} {0}{1}@{2}/{3}", this.VaultRepository, repoPath, version, info.TrxId, VaultTag);
+-            r.AppendLine();
++            var r = new StringBuilder();^M
++            if (!string.IsNullOrEmpty(info.Comment)) {^M
++                r.Append(info.Comment);^M
++                r.AppendLine();^M
++            }^M
++            r.AppendFormat("@{0}/{1}", version, info.TrxId);^M
++            //r.AppendLine();^M
+             return r.ToString();
+         }
+```
+
 # Build Fix for Visual Studio 2017
 VS 2017 gave me following,
 
